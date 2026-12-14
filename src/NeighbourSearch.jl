@@ -1,17 +1,9 @@
 module NeighbourSearch
 
-"""
-    hello(who::String)
+include("reference_search.jl")
 
-Return "Hello, `who`".
-"""
-hello(who::String) = "Hello, $who"
+export minimum_image,
+       all_pairs
 
-"""
-    domath(x::Number)
-
-Return `x + 5`.
-"""
-domath(x::Number) = x + 5
 
 end # module NeighbourSearch

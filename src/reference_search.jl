@@ -1,30 +1,48 @@
-
 """
-Comment refined with AI-Assistance.
-Reference neighbour search for N atoms in a periodic cubic box of side length L.
-Goal: Find all distinct pairs (i, j) with i < j whose periodic distance is strictly less than cutoff.
+    all_pairs(positions, box_length, cutoff)
 
-Input positions is a 3 x N matrix, where each column positions[:, i] holds the (x, y, z)
-coordinates of atom i in [0, L), accessed as positions[coordinate, atom_id].
-Example:
-[
-          Atom 1    Atom 2    Atom 3
-  x     [  0.1       5.0       0.2  ],
-  y     [  0.2       5.0       0.2  ],
-  z     [  0.3       5.0       0.3  ]
-]
+Return a lazy iterator over all pairs of distinct columns of the `3 × N`
+position matrix. Each pair `(i, j)` appears once, with `1 ≤ i < j ≤ N`.
+
+`box_length` and `cutoff` are accepted for compatibility with the search
+interface. Use [`candidate_pairs`](@ref) to filter by periodic distance.
 """
-
-
-"""Enumerate all distinct candidate pairs, including pairs outside the cutoff."""
 function all_pairs(positions, box_length, cutoff)
     return ((i, j) for j in axes(positions, 2) for i in 1:(j - 1))
 end
 
-"""Return the shortest signed displacement along one periodic axis."""
+"""
+    minimum_image(delta, box_length)
+
+Return the shortest signed displacement equivalent to `delta` along one
+periodic axis of positive length `L = box_length`. The result lies in
+`[-L/2, L/2]`.
+For example, `minimum_image(-9.75, 10.0)` returns `0.25`.
+
+When two images are equally close, Julia's `round` chooses the nearest even
+integer for `delta / L`. In particular, both `L/2` and `-L/2` keep their sign.
+"""
 minimum_image(delta, box_length) = delta - box_length * round(delta / box_length)
 
-"""Return a subset of all_pairs with only points which have a periodic distance less than cutoff"""
+"""
+    candidate_pairs(positions, box_length, cutoff) -> Vector{Tuple{Int, Int}}
+
+Return each atom pair `(i, j)` with `i < j` whose periodic distance is strictly
+less than `cutoff`. Pairs exactly at the cutoff are excluded.
+
+Each column of the `3 × N` matrix `positions` holds one atom's `(x, y, z)`
+coordinates in `[0, box_length)`. The box is cubic. Distances are computed
+by applying [`minimum_image`](@ref) along each axis and taking the Euclidean
+length of the resulting displacement.
+
+# Examples
+```jldoctest
+julia> positions = [0.1 5.0 0.2; 0.2 5.0 0.2; 0.3 5.0 0.3];
+
+julia> candidate_pairs(positions, 10.0, 1.0) == [(1, 3)]
+true
+```
+"""
 function candidate_pairs(positions::AbstractMatrix{<:Real}, box_length::Real, cutoff::Real)::Vector{Tuple{Int, Int}}
     
     pairs = Tuple{Int, Int}[]

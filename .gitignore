@@ -1,1 +1,13 @@
+# Julia: the Manifest is generated locally (this is a package, not an application)
 Manifest.toml
+test/Manifest.toml
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+
+# Generated output of the example simulation (trajectories, viewer)
+example/*.csv
+example/*.html

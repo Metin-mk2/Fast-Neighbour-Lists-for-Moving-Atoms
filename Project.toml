@@ -2,9 +2,9 @@ name = "NeighbourSearch"
 uuid = "145edcbf-119c-4b95-bedb-7f1c1163b35d"
 version = "0.1.0"
 authors = [
-    "Metin-mk2 <metin.karaguelle@gmail.com>",
-    "Arian Kabiri",
-    "Marlon",
-    "Lolu",
-    "Leo",
+    "Metin Karagülle <metin.karaguelle@gmail.com>",
+    "Arian Kabiri <arian.kabiri@campus.tu-berlin.de>",
+    "Marlon Shehata <marlon.shehata@campus.tu-berlin.de>",
+    "Louis Mundzia <louis.mundzia@campus.tu-berlin.de>",
+    "Vivek Leon Dave <dave@campus.tu-berlin.de>",
 ]

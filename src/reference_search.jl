@@ -35,6 +35,9 @@ coordinates in `[0, box_length)`. The box is cubic. Distances are computed
 by applying [`minimum_image`](@ref) along each axis and taking the Euclidean
 length of the resulting displacement.
 
+Throws an `ArgumentError` unless `positions` has 3 rows, `box_length` is
+positive and `0 < cutoff < box_length / 2`; see [`check_search_inputs`](@ref).
+
 # Examples
 ```jldoctest
 julia> positions = [0.1 5.0 0.2; 0.2 5.0 0.2; 0.3 5.0 0.3];
@@ -44,7 +47,8 @@ true
 ```
 """
 function candidate_pairs(positions::AbstractMatrix{<:Real}, box_length::Real, cutoff::Real)::Vector{Tuple{Int, Int}}
-    
+    check_search_inputs(positions, box_length, cutoff)
+
     pairs = Tuple{Int, Int}[]
     
     candidates = all_pairs(positions, box_length, cutoff)

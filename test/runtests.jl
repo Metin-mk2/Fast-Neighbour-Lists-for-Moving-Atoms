@@ -44,4 +44,6 @@ using Test
         pos = [0.1 5.0 0.2; 0.2 5.0 0.2; 0.3 5.0 0.3]
         @test candidate_pairs(pos, 10.0, 1.0) == [(1, 3)]
     end
+
+    include("test_input_checks.jl")
 end

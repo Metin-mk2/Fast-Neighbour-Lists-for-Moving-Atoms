@@ -21,7 +21,7 @@ by an AI tool, or adapted from an existing package.
 | ---------- | --------- | ------ | -------------------------------------------- | ------------ | ------------------------------------------ | ----------- |
 | 2026-12-15 | `5455eb2` | Metin  | `src/reference_search.jl` (header comment)   | _fill in_    | Refined the explanatory comment            | _fill in_   |
 | 2026-12-15 | `cdcf2ea` | Arian  | `test/runtests.jl` (`candidate_pairs` tests) | _fill in_    | Drafted hand-checked test cases            | Arian       |
-| 2026-12-15 | `aff8054` | Marlon | `.gitignore`, `Project.toml`, `LLM_USAGE.md` | _fill in_    | Repository cleanup, template for this file | Marlon      |
+| 2026-12-15 | `aff8054` | Marlon | `.gitignore`, `Project.toml`, `LLM_USAGE.md` | Claude Code (Opus 5.5) | Repository cleanup, template for this file | Marlon      |
 
 Add a row for every further AI-assisted contribution. Leave _fill in_ until the author confirms the tool and version used.
 

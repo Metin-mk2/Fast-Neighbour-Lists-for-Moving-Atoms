@@ -17,15 +17,18 @@ by an AI tool, or adapted from an existing package.
 
 ## AI-assisted contributions
 
-| Date       | File / area                                  | Tool / model | Kind of help                                 | Reviewed by |
-|------------|----------------------------------------------|--------------|----------------------------------------------|-------------|
-| 2026-12    | `src/reference_search.jl` (header comment)   | _fill in_    | Refined the comment                          | Metin       |
-| 2026-12    | `test/runtests.jl` (branch `arian/tests`)    | _fill in_    | Hand-checked test cases for `candidate_pairs` | Arian       |
-| 2026-12-15 | `.gitignore`, `Project.toml`, `LLM_USAGE.md` | _fill in_    | Repository cleanup, template for this file   | Marlon      |
+| Date       | Commit    | Author | File / area                                  | Tool / model | Kind of help                               | Reviewed by |
+| ---------- | --------- | ------ | -------------------------------------------- | ------------ | ------------------------------------------ | ----------- |
+| 2026-12-15 | `5455eb2` | Metin  | `src/reference_search.jl` (header comment)   | _fill in_    | Refined the explanatory comment            | _fill in_   |
+| 2026-12-15 | `cdcf2ea` | Arian  | `test/runtests.jl` (`candidate_pairs` tests) | _fill in_    | Drafted hand-checked test cases            | Arian       |
+| 2026-12-15 | `aff8054` | Marlon | `.gitignore`, `Project.toml`, `LLM_USAGE.md` | _fill in_    | Repository cleanup, template for this file | Marlon      |
+
+Add a row for every further AI-assisted contribution. Leave _fill in_ until the author confirms the tool and version used.
 
 ## External packages and adapted code
 
-| Package / source                                         | Purpose                                         | Used in            |
-|----------------------------------------------------------|-------------------------------------------------|--------------------|
-| Starter code (`reference_search.jl`, `lj_md.jl`, viewer) | `all_pairs`, `minimum_image`, simulator         | `src/`, `example/` |
-| Test (Julia standard library)                            | Automated tests                                 | `test/`            |
+| Package / source                                   | Purpose                                    | Used in                   |
+| -------------------------------------------------- | ------------------------------------------ | ------------------------- |
+| Starter code: `reference_search.jl`                | `all_pairs`, `minimum_image`               | `src/reference_search.jl` |
+| Starter code: `lj_md.jl`, `lj_liquid.toml`, viewer | Lennard-Jones simulator, trajectory viewer | `example/` (to be added)  |
+| Test (Julia standard library)                      | Automated tests                            | `test/`                   |

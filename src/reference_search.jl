@@ -29,8 +29,8 @@ function candidate_pairs(positions::AbstractMatrix{<:Real}, box_length::Real, cu
     
     pairs = Tuple{Int, Int}[]
     
-    all_pairs = all_pairs(positions, box_length, cutoff)
-    for (i, j) in all_pairs
+    candidates = all_pairs(positions, box_length, cutoff)
+    for (i, j) in candidates
         #calculate the distance for each axis
         dx = minimum_image(positions[1, j] - positions[1, i], box_length)
         dy = minimum_image(positions[2, j] - positions[2, i], box_length)

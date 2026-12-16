@@ -23,6 +23,7 @@ by an AI tool, or adapted from an existing package.
 | 2026-12-15 | `cd10565` | Marlon | `.gitignore`, `Project.toml`, `LLM_USAGE.md`       | Claude Code (Opus 5.5) | Repository cleanup, template for this file           | Marlon      |
 | 2026-12-15 | `35f8622` | Marlon | `src/input_checks.jl`, `test/test_input_checks.jl` | Claude Code (Opus 5.5) | Input validation explanation for `candidate_pairs` and its tests | Marlon      |
 | 2026-12-15 | `086f29f` | Leo    | `src/reference_search.jl`, `test/runtests.jl`      | OpenAI Codex           | Generated explanatory comments                       | _fill in_   |
+| 2026-12-16 | _fill in_ | Louis  | `examples/example.jl`, `README.md`                 | Claude Code (Opus 5.5) | Example script and Getting Started section           | Louis       |
 
 Add a row for every further AI-assisted contribution. Leave _fill in_ until the author confirms the tool and version used.
 
